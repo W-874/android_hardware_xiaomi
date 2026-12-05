@@ -375,13 +375,7 @@ int convertFromRateLevel(RateLevel rate) {
 }
 
 bool patchXiaomiPickupSensor(SensorInfo& sensor) {
-    // The legacy QTI SSC HAL on msm8998 reports pickup with a private numeric type.
-    constexpr auto kQtiPickupType = static_cast<SensorType>(0x01fa265c);
-    const bool isQtiPickup = sensor.type == kQtiPickupType && sensor.vendor == "QTI" &&
-                             sensor.name == "Pick Up Gesture" &&
-                             (sensor.flags & SENSOR_FLAG_MASK_REPORTING_MODE) ==
-                                     SENSOR_FLAG_ONE_SHOT_MODE;
-    if (!isQtiPickup && sensor.typeAsString != "xiaomi.sensor.pickup" &&
+    if (sensor.typeAsString != "xiaomi.sensor.pickup" &&
         sensor.typeAsString != "xiaomi pick up sensor") {
         return true;
     }
